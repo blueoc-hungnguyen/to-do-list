@@ -80,7 +80,8 @@ const TodoItem = ({ todo, toggleTodo, deleteTodo, restoreTodo, editTodo }) => {
 
   const saveEdit = () => {
     const newText = text.trim();
-    if (newText === "") {
+    const original = (todo.text || "").trim();
+    if (newText === "" || newText === original) {
       setText(todo.text || "");
       setEditing(false);
       return;
